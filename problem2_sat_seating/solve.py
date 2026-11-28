@@ -32,7 +32,7 @@ def solve(inst: Instance, symmetry_breaking: bool = True, solver_name: str = "ca
 
 def print_seating(inst: Instance, seating: dict[str, int]) -> None:
     for t in range(inst.tables):
-        people = sorted((g for g, tt in seating.items() if tt == t), key=lambda g: int(g[1:]))
+        people = [g for g in inst.guests if seating[g] == t]          # in instance order
         men = sum(inst.gender[g] == MALE for g in people)
         women = sum(inst.gender[g] == FEMALE for g in people)
         names = ", ".join(f"{g}({inst.gender[g]})" for g in people)

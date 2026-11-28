@@ -1,2 +1,4 @@
 python-sat>=1.8     # Problem 2: CaDiCaL SAT solver
 ortools>=9.10       # Problem 3: independent cross-check with CP-SAT (optional)
+numpy>=1.26         # Problem 4: neural network (neuro-evolution)
+scipy>=1.11         # Problem 4: sparse adjacency for message passing

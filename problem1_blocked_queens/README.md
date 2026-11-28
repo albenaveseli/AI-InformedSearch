@@ -125,6 +125,12 @@ rrugë qorre, HA(s') = ∞. Në të dy rastet HA(s) ≤ c(s,s') + HA(s').
 
 **Dominimi:** HA ≥ H1 kudo, pra HA është **më e informuar** se H1 dhe ende admisibile.
 
+**Pse kjo është forma më e fortë e mundshme.** Meqë h\*(s) ∈ {N − k, ∞}, çdo heuristikë
+admisibile duhet të japë ≤ N − k në gjendjet që plotësohen. Pra vlera N − k nuk mund të
+përmirësohet, dhe e vetmja mënyrë që një heuristikë admisibile të jetë më e informuar është
+**të njohë më shumë rrugë qorre**. HA është e barabartë me h\* kudo, përveç rrugëve qorre që
+kushtet (a)–(c) nuk i kapin.
+
 **Pse tie-breaker-i H3 nuk prish asgjë:** ai ndikon vetëm në renditjen e nyjeve me f të
 njëjtë, jo në vlerat f. Kështu A* ruan garancinë e optimalitetit, por eksploron si H3:
 së pari fëmijët që lënë më shumë liri.
