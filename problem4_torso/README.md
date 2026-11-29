@@ -146,18 +146,39 @@ Burimi: [results.md](results.md).
 | hard | **SA** | **394 005** | 38 523 | 426 975 | 35.13% | 11 | 101 | 202 | 2287 |
 | hard | NE + SA | 176 742 | 7 641 | 184 095 | 15.15% | 11 | 107 | 235 | 609 |
 
-**Dorëzimi përfundimtar** (`merge.py`, *portofol*): 36 ekzekutimet e mësipërme plus një SA prej
-180 s për çdo graf, të gjitha të rivlerësuara me përkufizimin zyrtar. Për çdo pikë të frontit
-fiton metoda që e ka gjetur më të mirën.
+### Ekzekutimi i gjatë në Kaggle (11 orë, 4 bërthama CPU)
+[kaggle_run.py](kaggle_run.py) bëri **80 ekzekutime prej 30 minutash**. Testet kaluan edhe në
+Kaggle. Përqindjet janë box % e ≤ 20 pikave të çdo ekzekutimi:
+
+| Graf | Metoda | Ekzekutime | Mesatarja | Më i miri |
+|---|---|---|---|---|
+| easy | NE + SA | 13 | 97.09% | 97.17% |
+| medium | SA | 13 | 56.21% | **63.72%** |
+| medium | **NE + SA** | 13 | **61.39%** | 62.58% |
+| hard | HC | 13 | **63.02%** | 63.45% |
+| hard | SA | 14 | 62.41% | 62.89% |
+| hard | **NE + SA** | 14 | 59.78% | **64.32%** |
+
+* **Me më shumë kohë, neuro-evolucioni funksionon edhe në hard.** Me 60 s dështonte (15.15%),
+  sepse kishte kohë vetëm për ~15 gjenerata. Me 30 min jep **ekzekutimin më të mirë të vetëm**
+  në hard (64.32%), megjithëse me variancë të madhe.
+* **Në medium, NE + SA është shumë më i qëndrueshëm se SA:** mesatarja është 61.39% kundrejt
+  56.21%. SA arrin herë pas here një ekzekutim të shkëlqyer, por shpesh ngec.
+* **HC ka mesataren më të mirë në hard.** Me 30 min, shfrytëzimi i pastër (*exploitation*) është
+  i mjaftueshëm, sepse çdo vlerësim kushton shumë dhe peizazhi ka ende shumë përmirësime.
+
+**Dorëzimi përfundimtar** (`merge.py`, *portofol*): të gjitha ekzekutimet lokale dhe të 80
+ekzekutimet e Kaggle-it, **të rivlerësuara lokalisht** me kodin tonë. Rezultati përputhet saktë
+me atë që doli në Kaggle. Për çdo pikë të frontit fiton metoda që e ka gjetur më të mirën.
 
 | Graf | HV | box % | Disa pika (madhësia e torsos, gjerësia) |
 |---|---|---|---|
-| easy | 660 167 | **97.10%** | (1357, 19), (411, 18), (355, 10), (297, 6), (251, 1), (1, 0) |
-| medium | 418 290 | **59.68%** | (1399, 268), (673, 257), (548, 198), (443, 117), (166, 86), (21, 14) |
-| hard | 738 819 | **60.79%** | të 20 pikat janë në [results/final_hard.json](results/final_hard.json) |
+| easy | 661 454 | **97.29%** | (1357, 19), (601, 18), (401, 10), (332, 6), (263, 1), (1, 0) |
+| medium | 454 648 | **64.87%** | (1399, 264), (827, 239), (705, 191), (538, 125), (244, 71), (47, 9) |
+| hard | 792 059 | **65.17%** | (2377, 450), (2124, 299), (1739, 196), (1371, 130), (720, 98), (72, 35) |
 
-Rritja totale prej versionit të parë (vetëm shkëmbime): easy 96.62% → 97.10%, medium
-52.85% → 59.68%, hard 39.25% → 60.79%.
+Rritja totale prej versionit të parë (vetëm shkëmbime, 60 s): easy 96.62% → **97.29%**,
+medium 52.85% → **64.87%**, hard 39.25% → **65.17%**.
 
 ### Efekti i operatorëve të rinj
 Versioni i parë përdorte vetëm dy lëvizje (50% `random_swap`, 50% `bottleneck_swap`). Të dy
@@ -185,7 +206,7 @@ të jetë i drejtë:
   gjen një torso me **355 kulme dhe gjerësi ≤ 10**, kurse SA gjen 29 dhe GRASP 11. Rrjeti mëson
   një renditje *globale* që asnjë lëvizje lokale nuk e arrin nga min-degree. Në medium ka
   mesataren më të lartë dhe variancën 3× më të vogël se SA.
-* **NE dështon në hard**, dhe arsyeja u mat. Me 60 s ka kohë vetëm për ~15 gjenerata. Për më
+* **Me 60 s, NE dështon në hard**, dhe arsyeja u mat: ka kohë vetëm për ~15 gjenerata (me 30 min në Kaggle funksionon, shih më sipër). Për më
   tepër, renditja që prodhon rrjeti është optimum lokal i thellë për operatorët tanë: SA i
   nisur prej saj mbeti në HV(p) = 169 925 për 2 298 vlerësime, ndërsa SA i nisur nga GRASP
   arriti 408 026. Prandaj dorëzimi përfundimtar është një **portofol**, ku `merge.py` merr për
